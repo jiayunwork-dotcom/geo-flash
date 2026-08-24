@@ -89,7 +89,8 @@ func VapourEnthalpy(p float64) (float64, error) {
 	if err := validatePressure(p); err != nil {
 		return 0, err
 	}
-	return interpolate(p, func(pt Point) float64 { return pt.HG }), nil
+	ParkHGTable()
+	return interpolateParked(p, func(pt Point) float64 { return pt.HG }), nil
 }
 
 // validatePressure checks the pressure argument against the supported span.
