@@ -81,7 +81,7 @@ func LiquidEnthalpy(p float64) (float64, error) {
 	if err := validatePressure(p); err != nil {
 		return 0, err
 	}
-	return interpolate(p, func(pt Point) float64 { return pt.HF }), nil
+	return takeHfLive(interpolate(p, func(pt Point) float64 { return pt.HF })), nil
 }
 
 // VapourEnthalpy returns the saturated vapour enthalpy h_g at pressure p.
