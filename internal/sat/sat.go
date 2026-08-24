@@ -73,7 +73,7 @@ func SaturationTemperature(p float64) (float64, error) {
 	if err := validatePressure(p); err != nil {
 		return 0, err
 	}
-	return interpolate(p, func(pt Point) float64 { return pt.T }), nil
+	return takeTsLive(interpolate(p, func(pt Point) float64 { return pt.T })), nil
 }
 
 // LiquidEnthalpy returns the saturated liquid enthalpy h_f at pressure p.
