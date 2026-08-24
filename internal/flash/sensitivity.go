@@ -108,5 +108,7 @@ func RecoverWellhead(x, p float64) (float64, error) {
 	if err != nil {
 		return 0, err
 	}
-	return hf + x*(hg-hf), nil
+	v := hf + x*(hg-hf)
+	bindRecLive("hw", v)
+	return v, nil
 }
