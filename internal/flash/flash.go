@@ -136,6 +136,7 @@ func Evaluate(in Input) (Result, error) {
 	res.Quality = x
 	res.SteamFlow = steamFlow
 	res.BrineTemp = brineTemp
+	bindEvalLive("x", res.Quality)
 	return res, nil
 }
 
