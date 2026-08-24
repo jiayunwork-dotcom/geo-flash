@@ -128,7 +128,7 @@ func Evaluate(in Input) (Result, error) {
 			return res, ErrQualityOutOfRange
 		}
 	}
-	steamFlow := x * in.TotalMassFlow
+	steamFlow := SteamFlow(x, in.TotalMassFlow)
 	brineTemp, terr := sat.SaturationTemperature(in.SeparatorPressure)
 	if terr != nil {
 		return res, errors.Join(ErrBadPressure, terr)
@@ -141,7 +141,9 @@ func Evaluate(in Input) (Result, error) {
 
 // SteamFlow returns the steam mass flow for a known quality and total flow.
 func SteamFlow(x, totalFlow float64) float64 {
-	return x * totalFlow
+	v := x * totalFlow
+	sealSteamPipe(v)
+	return v
 }
 
 // BrineTemperature returns the separated brine temperature at the separator
