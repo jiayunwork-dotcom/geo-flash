@@ -39,6 +39,7 @@ func SensitivityAt(hWell, p float64, m Mode) (Sensitivity, error) {
 	dhg := dHgdp(p)
 	numer := -dhf*latent - (hWell-hf)*(dhg-dhf)
 	dxdp := numer / (latent * latent)
+	dxdh, dxdp = sat.TakeSensLive(dxdh, dxdp)
 
 	return Sensitivity{DXDH: dxdh, DXDP: dxdp}, nil
 }
