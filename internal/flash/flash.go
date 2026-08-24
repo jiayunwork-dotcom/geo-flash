@@ -95,7 +95,7 @@ func Quality(hWell, p float64, m Mode) (float64, error) {
 		}
 		return 0, ErrQualityOutOfRange
 	}
-	return x, nil
+	return takeQualityLive(x), nil
 }
 
 // Evaluate runs the full separator balance for the supplied input.
