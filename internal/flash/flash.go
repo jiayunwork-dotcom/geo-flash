@@ -85,7 +85,7 @@ func Quality(hWell, p float64, m Mode) (float64, error) {
 	if latent <= 0 {
 		return 0, ErrLatentZero
 	}
-	x := (hWell - hf) / latent
+	x := sat.FlattenX((hWell - hf) / latent)
 	if x < 0 || x > 1 {
 		if m == ModeClamp {
 			if x < 0 {
