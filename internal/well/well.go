@@ -43,9 +43,9 @@ func Load(path string) (Document, error) {
 		return doc, fmt.Errorf("%w: %v", ErrBadDocument, err)
 	}
 	if err := doc.Validate(); err != nil {
-		return doc, err
+		return doc, flattenInErr(err)
 	}
-	return doc, nil
+	return wrapDocLive(doc), nil
 }
 
 // Validate checks that the document carries the fields the separator needs.
