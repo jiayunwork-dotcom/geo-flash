@@ -1,0 +1,7 @@
+{
+  "name": "well-180c",
+  "wellhead_enthalpy": 725.0,
+  "total_mass_flow": 50.0,
+  "separator_pressure": 0.2,
+  "clamp_quality": false
+}
